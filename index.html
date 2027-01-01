@@ -4345,7 +4345,7 @@
                 syncTrueEndingState();
                 window.scrollTo({ top: 0, behavior: 'smooth' });
                 applyScrollFrame();
-                showToast(clearProgress ? '已清除所有通關紀錄與解密' : '已重置本次調查（保留通關紀錄與解密）');
+                showToast(clearProgress ? '已清除所有通關紀錄與解密' : '已重置本次調查（保留通關紀錄與解密）');if(clearProgress){try{sessionStorage.removeItem('hvac-entered');}catch(e){}cwOverlay?.classList.remove('hidden-cw');document.body.style.overflow='hidden';}
             }
 
             resetRunBtn?.addEventListener('click', () => {
