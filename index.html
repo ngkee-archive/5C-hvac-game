@@ -1309,7 +1309,7 @@
             <h2 id="cw-title" class="font-serif-tc text-lg sm:text-2xl font-bold text-white leading-snug">
                 模擬恐怖與光敏性警告
             </h2>
-            <div id="cw-warning-copy" class="space-y-2 text-xs sm:text-sm text-slate-200 leading-[1.55]">
+            <div id="cw-warning-copy" class="space-y-2 text-sm sm:text-base text-slate-200 leading-[1.55]">
                 <p>
                     本互動報告屬於<strong>模擬恐怖（Analog Horror）</strong>體驗，內含突發驚嚇（<strong>Jumpscare</strong>）、高對比<strong>閃光畫面</strong>、畫面劇烈震動、文字故障以及低頻／失諧音效。
                 </p>
@@ -1317,13 +1317,13 @@
                     ※ 本作共有 4 個結局。
                 </p>
                 <p class="p-2.5 sm:p-3 rounded-lg border border-red-500/50 bg-red-950/40 text-red-200 text-xs sm:text-sm leading-[1.5]">
-                    <strong>癲癇患者請勿遊玩：</strong>若您對閃爍光線敏感、容易誘發不適或心臟／焦慮相關症狀，請選擇「不遊玩」進入安全模式。
+                    <strong>癲癇患者請勿遊玩：</strong>若您對閃爍光線敏感、容易誘發不適或心臟／焦慮相關症狀，請勿遊玩。
                 </p>
                 <p class="text-[10px] sm:text-xs text-slate-400 font-mono-tech text-center pt-0.5 leading-snug">
                     ※ 本作所有人名和組織名稱均為虛構，如有雷同，屬實不幸。
                 </p>
             </div>
-            <div id="cw-story-briefing" class="hidden space-y-3 text-xs sm:text-sm text-slate-200 leading-relaxed border-t border-slate-800 pt-4">
+            <div id="cw-story-briefing" class="hidden space-y-3 text-sm sm:text-base text-slate-200 leading-relaxed border-t border-slate-800 pt-4">
                 <div class="inline-flex items-center gap-2 px-2 py-0.5 rounded bg-amber-950/80 border border-amber-500/50 text-amber-300 text-[11px] font-mono-tech font-bold">
                     CASE BRIEFING // 調查前簡報
                 </div>
@@ -1331,7 +1331,7 @@
                     異常事件調查簡報
                 </h3>
                 <p class="text-[10px] sm:text-[11px] font-mono-tech text-slate-400 leading-snug">
-                    檔案編號：WY6-EXT-5C-08 ｜ 調閱單位：未登錄外部調查組 ｜ 同步狀態：異常
+                    檔案編號：SY6-001 ｜ 調閱單位：未登錄外部調查組 ｜ 同步狀態：異常
                 </p>
                 <p>
                     20XX年12月中旬，隸屬西洋六院慈善機構的伍記中學，其 5C 班房爆發學生連續熱衰竭緊急送院事件，並伴隨空調感測數值異常。校方對外發布第 08 號通告，聲稱一切屬於「節能推動」與「心理作用」。
@@ -1391,10 +1391,7 @@
                 <p class="text-[10px] sm:text-[11px] text-slate-400 font-mono-tech text-center leading-snug">
                     ※ 選擇靜音進入後，仍可隨時點選上方工具列的 🔇／🔊 按鈕開啟聲音。
                 </p>
-                <button type="button" id="cw-decline-btn"
-                        class="w-full py-2 px-4 rounded-lg border border-slate-600 bg-slate-900 hover:bg-slate-800 active:scale-[0.99] text-slate-200 text-xs sm:text-sm font-medium transition cursor-pointer">
-                    不遊玩
-                </button>
+                
                 <div class="text-center font-mono-tech text-[10px] text-slate-500 select-none pt-0.5">
                     <span>v0.1.1-alpha</span>
                     <span class="opacity-50 mx-1">｜</span>
@@ -3330,7 +3327,7 @@
             authorCreditsCloseBtn?.addEventListener('click', () => authorCreditsOverlay?.classList.remove('active'));
             audioToggleBtn?.addEventListener('click', () => humAudio.toggle());
 
-            if (cwOverlay) document.body.style.overflow = 'hidden';
+            try{if(sessionStorage.getItem('hvac-entered')==='1'){cwOverlay?.classList.add('hidden-cw');}else if(cwOverlay)document.body.style.overflow='hidden';}catch(e){if(cwOverlay)document.body.style.overflow='hidden';}
             const showStoryBriefing = (withAudio = false) => {
                 if (withAudio) humAudio.enableAudio();
                 cwBadge?.classList.add('hidden');
@@ -3344,7 +3341,7 @@
             cwDirectEnterBtn?.addEventListener('click', () => showStoryBriefing(false));
             cwAudioEnterBtn?.addEventListener('click', () => showStoryBriefing(true));
             cwConfirmEnterBtn?.addEventListener('click', () => {
-                cwOverlay?.classList.add('hidden-cw');
+                cwOverlay?.classList.add('hidden-cw');try{sessionStorage.setItem('hvac-entered','1');}catch(e){}
                 document.body.style.overflow = '';
             });
             cwDeclineBtn?.addEventListener('click', () => {
